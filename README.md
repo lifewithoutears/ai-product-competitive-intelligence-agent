@@ -41,7 +41,7 @@
 
 ## 文档与 Dify 导出
 
-- [完整 PRD](docs/PRD.md) · [Word 版](docs/PRD.docx)
+- [完整 PRD（V3）](docs/PRD.md) · [Word 原稿](docs/PRD.docx)
 - [Research Workflow Prompt 与结构化输出](docs/prompts/research-workflow.md)
 - [Chatflow Prompt 与结构化输出](docs/prompts/chatflow.md)
 - [Research Workflow Dify 导出包](dify/research-workflow.ifpkg) · [可读 YAML](dify/research-workflow.yaml)
@@ -62,4 +62,3 @@
 ## 项目状态
 
 已完成 Dify 工作流搭建、HTML 报告生成、Answer / Modify 分支和连续两轮修改案例。PRD 中的质量评估、A/B 对照及 Token 成本测算属于下一步验证计划，尚无实验结果。
-
