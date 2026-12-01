@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI会议纪要产品竞品分析报告</title>
+<style>
+:root{
+  --primary:#172B4D;
+  --accent:#2563EB;
+  --bg:#F5F7FA;
+  --card:#FFFFFF;
+  --text:#263445;
+  --muted:#64748B;
+  --success:#16A34A;
+  --risk:#DC2626;
+  --line:#E2E8F0;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15.5px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px 72px;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* Cover */
+.cover{background:var(--primary);color:#fff;padding:64px 0 56px;margin-bottom:40px;}
+.cover .wrap{padding-bottom:0;}
+.cover .eyebrow{
+  font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:#93B4F5;margin-bottom:18px;font-weight:600;
+}
+.cover h1{font-size:36px;line-height:1.4;margin:0 0 18px;font-weight:700;}
+.cover h1 .cat{
+  background:rgba(37,99,235,.22);
+  color:#7FB0FF;
+  border:1px solid rgba(127,176,255,.45);
+  padding:2px 12px;border-radius:8px;font-weight:800;
+  display:inline-block;margin-right:6px;
+}
+.cover .sub{color:#C7D5EA;font-size:15px;max-width:760px;margin:0 0 26px;}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px;}
+.cover-meta span{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  color:#DCE6F5;font-size:13px;padding:5px 12px;border-radius:20px;
+}
+
+/* Section */
+section{margin-bottom:46px;}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 8px;}
+.sec-num{
+  font-size:13px;font-weight:700;color:var(--accent);
+  background:#E8F0FE;border-radius:6px;padding:2px 9px;letter-spacing:.05em;
+}
+h2{font-size:24px;margin:0;color:var(--primary);font-weight:700;line-height:1.5;}
+.sec-desc{color:var(--muted);font-size:14.5px;margin:6px 0 22px;}
+h3{font-size:18px;color:var(--primary);margin:0 0 10px;font-weight:700;}
+h4{font-size:15px;color:var(--primary);margin:0 0 8px;font-weight:700;}
+p{margin:0 0 12px;}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:24px 26px;margin-bottom:18px;
+}
+.card.tight{padding:20px 22px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+
+/* Summary */
+.verdict{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%);
+  border-left:4px solid var(--accent);
+}
+.verdict p{font-size:16.5px;margin-bottom:0;}
+.finding{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+.finding .idx{
+  display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--primary);
+  border-radius:5px;padding:1px 8px;margin-bottom:10px;
+}
+.finding h4{margin-bottom:6px;font-size:15.5px;line-height:1.6;}
+.finding p{font-size:14.5px;color:var(--muted);margin:0;}
+.opp-brief{border-left:3px solid var(--accent);padding:12px 0 12px 16px;margin-bottom:14px;}
+.opp-brief:last-child{margin-bottom:0;}
+.opp-brief strong{color:var(--primary);}
+.opp-brief p{margin:4px 0 0;font-size:14.5px;color:var(--muted);}
+.decision{
+  background:#0F2murky;
+}
+.callout{
+  background:#EEF4FF;border:1px solid #CFE0FF;border-radius:10px;
+  padding:18px 22px;color:var(--primary);font-size:16px;font-weight:600;line-height:1.75;
+}
+.note{
+  background:#FFF8F1;border:1px solid #F5DFC4;border-radius:10px;
+  padding:14px 18px;color:#7A5320;font-size:14px;line-height:1.75;
+}
+
+/* Tags */
+.tag{
+  display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:6px;
+  background:#EEF2F7;color:#41536B;margin:0 6px 6px 0;border:1px solid #E1E7EF;
+}
+.tag.blue{background:#E8F0FE;color:#1D4ED8;border-color:#CFE0FF;}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.03em;}
+.p0{background:#FEE2E2;color:#B91C1C;}
+.p1{background:#FEF3C7;color:#92400E;}
+.p2{background:#E2E8F0;color:#475569;}
+.conf-high{background:#DCFCE7;color:#15803D;}
+.conf-mid{background:#FEF3C7;color:#92400E;}
+.conf-low{background:#E2E8F0;color:#475569;}
+.src-type{display:inline-block;font-size:12px;padding:2px 9px;border-radius:5px;background:#EEF2F7;color:#5A6B82;border:1px solid #E1E7EF;}
+
+/* Tables */
+.table-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff;}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px;}
+thead th{
+  background:var(--primary);color:#fff;text-align:left;font-weight:600;
+  padding:14px 16px;font-size:14px;white-space:nowrap;
+}
+tbody td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top;line-height:1.75;}
+tbody tr:nth-child(even){background:#FAFBFD;}
+td.dim{font-weight:700;color:var(--primary);white-space:nowrap;background:#F4F7FB;}
+.prod-name{font-weight:700;color:var(--primary);white-space:nowrap;}
+
+/* Competitor card */
+.comp-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px;}
+.comp-head h3{margin:0;font-size:21px;}
+.comp-role{font-size:13px;color:var(--accent);background:#E8F0FE;border:1px solid #CFE0FF;padding:2px 10px;border-radius:6px;}
+.comp-lead{color:var(--muted);font-size:14.5px;margin:0 0 18px;}
+.block{margin-bottom:18px;}
+.block:last-child{margin-bottom:0;}
+.block-label{
+  font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.sw-box{border-radius:10px;padding:16px 18px;}
+.sw-good{background:#F1FAF3;border:1px solid #CDEBD6;}
+.sw-bad{background:#FEF4F4;border:1px solid #F6D5D5;}
+.sw-good h4{color:var(--success);}
+.sw-bad h4{color:var(--risk);}
+ul{margin:0;padding-left:18px;}
+li{margin-bottom:7px;line-height:1.75;}
+li:last-child{margin-bottom:0;}
+.sw-box li{font-size:14.3px;}
+.judge{background:#F4F7FB;border:1px solid #E1E7EF;border-radius:10px;padding:16px 18px;font-size:14.5px;}
+.judge strong{color:var(--primary);}
+
+/* Insight */
+.insight{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:16px;}
+.insight h3{font-size:17px;line-height:1.6;margin-bottom:14px;}
+.ins-row{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:9px 0;border-top:1px dashed var(--line);}
+.ins-row:first-of-type{border-top:none;}
+.ins-key{font-size:13px;font-weight:700;color:var(--muted);}
+.ins-val{font-size:14.6px;}
+.ins-row.imp .ins-key{color:var(--accent);}
+
+/* Opportunity */
+.opp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.opp-head h3{font-size:19px;line-height:1.6;margin:0;max-width:720px;}
+.opp-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.opp-field{background:#F8FAFC;border:1px solid #E7EDF4;border-radius:9px;padding:14px 16px;}
+.opp-field .k{font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:5px;letter-spacing:.04em;}
+.opp-field .v{font-size:14.4px;line-height:1.75;}
+.opp-full{background:#F8FAFC;border:1px solid #E7EDF4;border-radius:9px;padding:14px 16px;margin-bottom:16px;}
+.opp-full .k{font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:5px;}
+.evi{font-size:13.6px;color:var(--muted);}
+.evi li{margin-bottom:6px;}
+
+/* Strategy */
+.mvp-item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);}
+.mvp-item:first-child{border-top:none;}
+.mvp-item .pill{flex-shrink:0;margin-top:3px;}
+.mvp-body strong{display:block;color:var(--primary);font-size:15.5px;margin-bottom:3px;}
+.mvp-body span{font-size:14.4px;color:var(--muted);}
+.avoid li{color:var(--text);}
+
+/* Questions */
+.q-item{background:#fff;border:1px solid var(--line);border-left:3px solid #DC2626;border-radius:10px;padding:16px 20px;margin-bottom:12px;}
+.q-item strong{display:block;color:var(--primary);font-size:15.3px;margin-bottom:4px;}
+.q-item span{font-size:14.3px;color:var(--muted);}
+
+/* References */
+.ref{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;}
+.ref-main{flex:1 1 480px;min-width:260px;}
+.ref-main a{font-size:14.8px;font-weight:600;line-height:1.7;}
+.ref-url{display:block;font-size:12.5px;color:var(--muted);word-break:break-all;margin-top:3px;}
+
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px;}
+
+@media (max-width:860px){
+  .grid-2,.grid-3,.sw,.opp-grid{grid-template-columns:1fr;}
+  .cover h1{font-size:27px;}
+  .cover{padding:44px 0 38px;}
+  h2{font-size:21px;}
+  .card{padding:20px 18px;}
+  .ins-row{grid-template-columns:1fr;gap:2px;}
+  .ins-key{margin-top:4px;}
+  body{font-size:15px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="wrap">
+    <div class="eyebrow">AI Meeting Notes · Competitive Analysis Report</div>
+    <h1><span class="cat">AI会议纪要产品</span>竞品分析报告</h1>
+    <p class="sub">围绕飞书妙记、讯飞听见、通义听悟三款产品，分析它们各自服务谁、真正的差异在哪里，以及新产品应该优先解决什么问题。</p>
+    <div class="cover-meta">
+      <span>研究主题：AI会议纪要产品</span>
+      <span>研究深度：深度</span>
+      <span>竞品数量：3 款</span>
+      <span>引用来源：14 个</span>
+      <span>证据条目：56 条</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- 1 摘要 -->
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>摘要</h2></div>
+  <p class="sec-desc">先看结论：这个市场目前不是三家抢同一批用户，而是各自守住一段流程。</p>
+
+  <div class="card verdict">
+    <div class="block-label">市场核心判断</div>
+    <p>飞书妙记、讯飞听见、通义听悟分别占据「团队协同」「高精度转写」「个人智能整理」三个位置，正面竞争并不激烈。真正的共同空白在转写之后：把会议内容变成责任清晰、可以直接执行的任务，三家都还要用户自己动手。</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:18px;">
+    <div class="finding">
+      <span class="idx">发现 01</span>
+      <h4>用户选哪家，主要取决于「已经在用什么办公工具」，而不是功能多少。</h4>
+      <p>飞书妙记要求飞书账号（通常为企业账号），且只能在 PC 网页端上传文件；通义听悟网页、App、小程序都能用。这把大量个人用户和平台混用的团队推向了通义。</p>
+    </div>
+    <div class="finding">
+      <span class="idx">发现 02</span>
+      <h4>三家的强项刚好错开：声纹、准确率、AI 总结，各占一项。</h4>
+      <p>飞书妙记在飞书会议内可用声纹自动标注姓名；讯飞听见中文与方言识别最稳；通义听悟能按话题聚类生成待办和问答式小结。没有一家同时具备三项。</p>
+    </div>
+    <div class="finding">
+      <span class="idx">发现 03</span>
+      <h4>「会后整理」这一步的人工成本，三家都没有帮用户省掉。</h4>
+      <p>第三方评测指出：飞书妙记的 AI 纪要偏简略、缺行动项和负责人；讯飞听见基础版没有 AI 总结；通义听悟虽有待办，但说话人区分和专有名词识别会出错。</p>
+    </div>
+    <div class="finding">
+      <span class="idx">发现 04</span>
+      <h4>想要术语准确，就得放弃好用的 AI 总结，反之亦然。</h4>
+      <p>研究中只有讯飞听见提供自定义术语库，但它价格偏高、基础版缺 AI 总结；飞书妙记不支持自定义热词，通义听悟的品牌名和英文名容易写成音近字。</p>
+    </div>
+    <div class="finding">
+      <span class="idx">发现 05</span>
+      <h4>个人市场的价格预期已经被通义听悟压得很低。</h4>
+      <p>研究记录的价格为：通义听悟试用后转写 0.6 元/小时，讯飞听见机器快转 0.33 元/分钟。新产品靠更低单价切入没有优势。</p>
+    </div>
+    <div class="finding">
+      <span class="idx">研究边界</span>
+      <h4>本报告没有一手用户访谈，也没有实测数据。</h4>
+      <p>全部结论来自第三方评测与横向对比文章，部分来源标注为 2026 年横评，功能与价格可能已变化。文中机会部分的解决方案均属尚未验证的产品假设。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="block-label">最值得关注的产品机会（0～3 个）</div>
+    <div class="opp-brief">
+      <strong>OPP-001 让会议纪要直接生成带负责人和原文出处的待办清单</strong> <span class="pill p0">P0</span>
+      <p>把「谁负责、做什么、什么时候交」整理成可核对的草稿，每条能跳回原话；会中没说的字段留空，不让模型猜。</p>
+    </div>
+    <div class="opp-brief">
+      <strong>OPP-002 让团队维护自己的术语和人名表，减少反复手工改错</strong> <span class="pill p0">P0</span>
+      <p>同一个专有名词改一次就长期生效，转写和 AI 总结共用同一份词表，团队成员共同维护。</p>
+    </div>
+    <div class="opp-brief">
+      <strong>OPP-003 把不同会议平台的记录集中长期保存，并能搜到过去的结论</strong> <span class="pill p1">P1</span>
+      <p>有功能层面的依据（飞书不支持其他会议平台、通义云端仅保留 3 个月），但缺少直接用户抱怨证据，需求强度待验证。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    产品决策建议：优先服务「会议平台混用、没有全员使用飞书」的中小团队负责人和项目经理，先解决他们每次会后都要重读一遍录音、手工摘出任务和负责人的重复劳动。
+  </div>
+</section>
+
+<!-- 2 研究范围 -->
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>研究范围</h2></div>
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <h4>研究主题</h4>
+        <p>AI 会议纪要产品：把会议录音或实时语音转成文字，并进一步生成纪要、要点和待办的工具。</p>
+        <h4>研究对象</h4>
+        <p>飞书妙记、讯飞听见、通义听悟三款国内主流产品。研究中提及的 Fireflies、Otter、熙瑾会悟、百度网盘、剪映等仅作为对比背景出现，未形成完整资料，因此不纳入本次深度分析。</p>
+      </div>
+      <div>
+        <h4>分析维度</h4>
+        <p>
+          <span class="tag">产品定位</span><span class="tag">目标用户</span><span class="tag">核心功能</span><span class="tag">定价</span><span class="tag">易用性</span><span class="tag">扩展能力</span><span class="tag">优势</span><span class="tag">劣势</span>
+        </p>
+        <h4>资料来源类型</h4>
+        <p>第三方媒体横评、社区实测帖、工具对比站点与厂商相关介绍文章，共 14 个独立来源、56 条证据。</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:6px;">
+      资料限制说明：本次没有一手用户访谈、问卷或自行实测；「差异化机会」维度在原始研究中因缺乏直接论述被标记为信息不足；大规模并发稳定性、私有化部署参数均未覆盖。定价数据多来自标注 2026 年的横评文章，使用前应以官方最新页面复核。
+    </div>
+  </div>
+</section>
+
+<!-- 3 竞争格局 -->
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>竞争格局与竞品定位</h2></div>
+  <p class="sec-desc">三款产品并不是在同一批用户面前摆开功能清单比拼，而是分别绑定了不同的使用前提。</p>
+
+  <div class="table-scroll" style="margin-bottom:20px;">
+    <table>
+      <thead>
+        <tr>
+          <th>产品</th><th>核心定位</th><th>核心用户</th><th>主要竞争优势</th><th>关键限制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prod-name">飞书妙记</td>
+          <td>飞书办公套件里的会议记录与协作组件，不单独作为工具竞争。</td>
+          <td>已全员使用飞书的中小企业、互联网团队。</td>
+          <td>飞书会议内自动生成妙记；声纹自动标注发言人姓名；多人协作校对、批注并沉淀到文档。</td>
+          <td>需飞书账号（通常为企业账号）；不支持钉钉、腾讯会议、Zoom；AI 纪要简略、缺行动项；不支持自定义热词。</td>
+        </tr>
+        <tr>
+          <td class="prod-name">讯飞听见</td>
+          <td>专业转录服务，靠中文语音识别精度立足。</td>
+          <td>媒体记者、科研人员，以及法律、医疗、财经等术语密集行业的专业用户。</td>
+          <td>中文普通话与方言识别最稳；支持自定义术语库；提供 API、客户端、网页与智能硬件多种接入。</td>
+          <td>价格偏高；基础版没有 AI 自动总结；超过 4 人会议准确率下降；免费用户仅能看前 5 分钟且每 5 分钟清屏。</td>
+        </tr>
+        <tr>
+          <td class="prod-name">通义听悟</td>
+          <td>不绑定办公软件的个人 AI 会议助手，主打免费额度与智能总结。</td>
+          <td>个人职场人、自媒体创作者、跨境从业者、自由职业者。</td>
+          <td>按话题聚类生成待办、关键词与问答式小结；多端入口轻便；单文件最长 6 小时；企业版可集成钉钉、腾讯会议。</td>
+          <td>说话人区分偶尔出错；品牌名与英文名易出现音近字；云端仅保留 3 个月；免费额度不稳定、有时需排队。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <h4>各自面向什么场景</h4>
+      <p>飞书妙记面向的是「公司内部开会—同事分工校对—结论进文档和任务」这条完整流程，前提是会议本身就发生在飞书里。讯飞听见面向的是「录音必须准确落成文字」的场景，例如采访、学术会议、庭审和问诊，用户拿到文本后自己去整理。通义听悟面向的是「一个人把长录音快速变成能用的初稿」，例如访谈整理、素材梳理、跨境沟通记录。</p>
+    </div>
+    <div class="card tight">
+      <h4>谁和谁真正在竞争</h4>
+      <p>讯飞听见与另外两家的用户重合度最低，它的用户是为准确率付费的专业人士，替换动机很弱。飞书妙记与通义听悟在个人职场用户上存在交集，但飞书的账号门槛把大部分个人用户挡在外面，实际竞争发生在「团队是否愿意整体迁到飞书」这个更上层的决策上，而不是纪要功能本身。</p>
+    </div>
+    <div class="card tight">
+      <h4>三种不同的竞争策略</h4>
+      <p>飞书采用生态捆绑：把妙记做成套件的一部分（企业版 9900 元/全员/年），用协同体验锁定团队。讯飞采用专业壁垒：用高单价（0.33 元/分钟）筛选愿意为精度付费的用户。通义采用低门槛普及：90 天试用加极低按量单价，先把用户量做起来。</p>
+    </div>
+    <div class="card tight">
+      <h4>对新进入者意味着什么</h4>
+      <p>正面挑战这三条路径的成本都很高：生态、语音技术积累、价格，都不是短期能追上的。可以进入的位置是它们共同没做完的那一段——会议结束之后的整理与执行，而且这一段不依赖特定办公生态，平台混用的团队正好是三家都没照顾好的用户。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 竞品核心分析 -->
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>竞品核心分析</h2></div>
+  <p class="sec-desc">每款产品只分析真正影响用户选择的能力，不重复罗列通用功能。</p>
+
+  <!-- 飞书妙记 -->
+  <div class="card">
+    <div class="comp-head">
+      <h3>飞书妙记</h3>
+      <span class="comp-role">生态内的协同记录工具</span>
+    </div>
+    <p class="comp-lead">字节跳动飞书团队出品。它的价值不在于单独有多强，而在于会议、文档、任务之间不用来回搬运。</p>
+
+    <div class="block">
+      <div class="block-label">产品定位与目标用户</div>
+      <p>解决的是「团队开完会，结论怎么落到人头上」的问题，但落地方式是靠飞书生态而不是靠 AI 深度。用户选择它的核心理由很直接：公司已经买了飞书，会议就在飞书里开，妙记自动生成，不需要额外操作，也不需要再教同事用一个新工具。</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">形成竞争差异的核心能力</div>
+      <p>
+        <span class="tag blue">声纹自动绑定姓名（仅飞书会议内）</span>
+        <span class="tag blue">多人对谈说话人分离</span>
+        <span class="tag blue">逐字稿 + 时间戳定位</span>
+        <span class="tag blue">重点高亮与互动评论</span>
+        <span class="tag blue">与飞书文档、消息打通</span>
+      </p>
+      <p>其中最不容易被替代的是说话人处理：社区实测显示，在声音特质差异明显的多人对谈中它几乎能做到零误差切分，插话会先归入前一位说话人直到声纹重新确认。配合飞书会议的参会人信息，发言人可以直接显示为真实姓名——这是另外两款做不到的（通义只能标「说话人1、说话人2」再手动改名）。但要注意，上传外部录音时该功能可能不触发。</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">商业与使用门槛</div>
+      <p>研究记录的价格：基础免费版每月 300 分钟转写额度，个人版 69 元/人/月，企业版 9900 元/全员/年。真正的门槛不是钱，而是账号：需要注册飞书账号且通常为企业账号，外部文件必须用 PC 网页端上传。导出以飞书文档为主，格式较少，与外部工具链衔接一般。</p>
+    </div>
+
+    <div class="sw">
+      <div class="sw-box sw-good">
+        <h4>核心优势</h4>
+        <ul>
+          <li>会议在飞书内发生时，全流程零额外操作，同事无需学习新工具。</li>
+          <li>说话人分离与姓名标注体验最好，多人会议记录可读性高。</li>
+          <li>纪要能被多人分工校对、批注，并直接沉淀进企业文档。</li>
+        </ul>
+      </div>
+      <div class="sw-box sw-bad">
+        <h4>核心短板</h4>
+        <ul>
+          <li>AI 纪要过于简略，缺行动项和负责人，需要大量人工补充。</li>
+          <li>不支持自定义热词，生僻行业术语偶尔识别错；中英混说也易出错。</li>
+          <li>不支持钉钉、腾讯会议、Zoom，外部链接无法直接解析。</li>
+          <li>非飞书用户无法单独使用完整功能，独立使用成本高。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:18px;">
+      <div class="judge">
+        <strong>产品判断：</strong>最适合已经全员使用飞书、且重视会后协作的团队；最不适合会议平台混用的团队、个人用户，以及术语密集的专业场景。它在市场中的角色是「办公套件的一个组件」，而不是可以单独拿出来比较的纪要工具——这也意味着，它的优势在飞书之外基本无法复制。
+      </div>
+    </div>
+  </div>
+
+  <!-- 讯飞听见 -->
+  <div class="card">
+    <div class="comp-head">
+      <h3>讯飞听见</h3>
+      <span class="comp-role">专业转写的准确率标杆</span>
+    </div>
+    <p class="comp-lead">老牌语音厂商的转录服务，卖的是「文字够准」，而不是「纪要够聪明」。</p>
+
+    <div class="block">
+      <div class="block-label">产品定位与目标用户</div>
+      <p>解决的是「录音必须准确变成可引用文本」的问题。用户是媒体记者、科研人员，以及法律、医疗、财经等行业的从业者——这些场景里专业术语多、线下会场环境复杂、容错率低，一个人名或数字写错就可能影响后续引用。他们愿意为更高的准确率付更高的价格。</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">形成竞争差异的核心能力</div>
+      <p>
+        <span class="tag blue">中文普通话与方言识别（粤语、四川话等）</span>
+        <span class="tag blue">自定义术语库</span>
+        <span class="tag blue">API 接口</span>
+        <span class="tag blue">客户端 / 网页 / 智能硬件接入</span>
+      </p>
+      <p>横评显示它在专业术语、人名、数字混说时也不容易崩，这是长期语音技术积累的结果，短期难以追赶。自定义术语库是三款中独有的能力，也是垂直行业用户离不开它的原因。但它的 AI 能力止步于分段加标题式的自动摘要，没有深度纪要生成。</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">商业与使用门槛</div>
+      <p>研究记录的价格：机器快转 0.33 元/分钟；3000 分钟/月套餐首月 6 元、次月起 18 元/月；6000 分钟/月畅享包首月 38 元、次月起 88 元/月。免费用户只能浏览前 5 分钟转写内容且每 5 分钟清屏，实际使用基本必须开会员。上手本身不难，但新用户可能找不到转写入口；处理速度偏慢，一小时音频约需 15–20 分钟。</p>
+    </div>
+
+    <div class="sw">
+      <div class="sw-box sw-good">
+        <h4>核心优势</h4>
+        <ul>
+          <li>中文与方言识别在横评中表现最稳，专业场景敢直接用。</li>
+          <li>自定义术语库能保住垂直行业的关键词准确性。</li>
+          <li>接入方式多，API 与硬件让它能嵌进专业工作流。</li>
+        </ul>
+      </div>
+      <div class="sw-box sw-bad">
+        <h4>核心短板</h4>
+        <ul>
+          <li>基础版没有 AI 自动总结，纪要要完全手动整理。</li>
+          <li>超过 4 人的会议准确率明显下降。</li>
+          <li>单价偏高，免费体验几乎不可用。</li>
+          <li>处理速度慢，对时效敏感的会后场景不友好。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:18px;">
+      <div class="judge">
+        <strong>产品判断：</strong>最适合容错率低、需要精确对照原文的专业用户；最不适合预算有限、开完会就想拿到结论的个人和轻量团队。它的竞争角色是「上游原料供应商」——提供高质量文本，但把整理和执行留给了用户，这正是新产品可以接手的地方。
+      </div>
+    </div>
+  </div>
+
+  <!-- 通义听悟 -->
+  <div class="card">
+    <div class="comp-head">
+      <h3>通义听悟</h3>
+      <span class="comp-role">不绑定办公软件的个人 AI 助手</span>
+    </div>
+    <p class="comp-lead">阿里旗下的独立语音转写工具，用高免费额度和较强的 AI 总结获取个人用户。</p>
+
+    <div class="block">
+      <div class="block-label">产品定位与目标用户</div>
+      <p>解决的是「一个人面对长录音，怎么快速拿到能用的初稿」。用户是个人职场人、自媒体创作者、跨境从业者和自由职业者，共同特征是没有统一办公软件、使用频率不高、对价格敏感。他们选择它的理由很实际：不用装软件、不用企业账号、试用期长、总结结果比自己写省事。</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">形成竞争差异的核心能力</div>
+      <p>
+        <span class="tag blue">话题聚类 + 待办事项</span>
+        <span class="tag blue">关键词与问答式小结</span>
+        <span class="tag blue">多语种识别</span>
+        <span class="tag blue">单文件最长 6 小时</span>
+        <span class="tag blue">Web / App / 小程序多端</span>
+        <span class="tag blue">阿里云盘直连</span>
+      </p>
+      <p>它是三款中唯一把 AI 结构化总结做突出的产品，这一点直接决定了个人用户的偏好。实时转写延迟低，长音频处理能力突出，导出支持 PDF 和 Word。企业版还可集成钉钉会议和腾讯会议，跨平台能力比飞书广。</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">商业与使用门槛</div>
+      <p>研究记录的价格：新用户 90 天试用期，试用后转写 0.6 元/小时、大模型能力 0.064 元/小时、多模态 PPT 提取 0.64 元/小时。门槛几乎为零：网页登录即可上传，手机 App 可直接传录音，微信小程序能读取文件。代价是免费额度不稳定（有评测提到超过 30 分钟需排队），且云端记录仅保留 3 个月。</p>
+    </div>
+
+    <div class="sw">
+      <div class="sw-box sw-good">
+        <h4>核心优势</h4>
+        <ul>
+          <li>AI 总结最实用，能直接给出话题、待办和问答式小结。</li>
+          <li>入口最轻便，跨端体验最好，适合移动、碎片化使用。</li>
+          <li>试用长、单价极低，个人和低频用户几乎无决策成本。</li>
+          <li>不绑定办公软件，会议在哪个平台开都能用。</li>
+        </ul>
+      </div>
+      <div class="sw-box sw-bad">
+        <h4>核心短板</h4>
+        <ul>
+          <li>说话人区分偶尔出错，会把不同人的话混在一起。</li>
+          <li>品牌名、英文专有名词易写成音近字，需人工修正。</li>
+          <li>云端仅保留 3 个月，无法当作长期档案。</li>
+          <li>免费额度不稳定，长录音有时需要排队等待。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:18px;">
+      <div class="judge">
+        <strong>产品判断：</strong>最适合个人、创作者和轻量团队；最不适合需要长期存档、专有名词零差错、责任归属必须准确的企业场景。它的竞争角色是「普及者」——把 AI 纪要的使用门槛和价格预期都拉低了，这既为新进入者带来了用户教育红利，也意味着靠便宜取胜的路已经被堵死。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 横向对比 -->
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2>关键维度横向对比</h2></div>
+  <p class="sec-desc">下表中的功能与价格均来自第三方评测与横评文章，非官方实测；价格请以最新官方页面为准。</p>
+
+  <div class="table-scroll" style="margin-bottom:24px;">
+    <table>
+      <thead>
+        <tr><th>对比维度</th><th>飞书妙记</th><th>讯飞听见</th><th>通义听悟</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim">产品定位</td>
+          <td>飞书套件内的协同记录组件</td>
+          <td>专业转录服务，准确率优先</td>
+          <td>独立的个人 AI 会议助手</td>
+        </tr>
+        <tr>
+          <td class="dim">目标用户</td>
+          <td>全员用飞书的中小企业与互联网团队</td>
+          <td>记者、科研人员、法律医疗财经等专业用户</td>
+          <td>个人职场人、创作者、跨境从业者</td>
+        </tr>
+        <tr>
+          <td class="dim">核心能力</td>
+          <td>逐字稿 + 时间戳、高亮评论、多人协作校对</td>
+          <td>高精度转写、自定义术语库</td>
+          <td>话题聚类、待办、关键词、问答式小结</td>
+        </tr>
+        <tr>
+          <td class="dim">AI 能力</td>
+          <td>声纹绑定姓名（仅飞书会议）；AI 纪要简略，不自动结构化</td>
+          <td>摘要基础，偏分段加标题；基础版无 AI 总结</td>
+          <td>结构化总结最强；但说话人区分与专名识别会出错</td>
+        </tr>
+        <tr>
+          <td class="dim">说话人处理</td>
+          <td>分离体验最佳，可直接显示真实姓名</td>
+          <td>超过 4 人准确率明显下降</td>
+          <td>标为「说话人1/2」，可手动重命名，偶尔混淆</td>
+        </tr>
+        <tr>
+          <td class="dim">定价与成本</td>
+          <td>免费 300 分钟/月；个人 69 元/人/月；企业 9900 元/全员/年</td>
+          <td>0.33 元/分钟；3000 分钟包月次月 18 元；6000 分钟次月 88 元</td>
+          <td>90 天试用；转写 0.6 元/小时；大模型 0.064 元/小时</td>
+        </tr>
+        <tr>
+          <td class="dim">免费体验</td>
+          <td>有固定月度额度，但需飞书账号</td>
+          <td>仅看前 5 分钟且每 5 分钟清屏，基本必须付费</td>
+          <td>额度高但不稳定，长录音有时需排队</td>
+        </tr>
+        <tr>
+          <td class="dim">易用性</td>
+          <td>飞书会议内零操作；外部文件须 PC 网页上传</td>
+          <td>操作简单，但入口不好找；1 小时音频约需 15–20 分钟</td>
+          <td>网页免安装，App 与小程序可直传文件</td>
+        </tr>
+        <tr>
+          <td class="dim">生态与扩展</td>
+          <td>只打通飞书文档与消息；不支持钉钉/腾讯会议/Zoom</td>
+          <td>有 API、客户端、智能硬件；缺应用层集成</td>
+          <td>阿里云盘直连、API、浏览器插件；企业版可接钉钉与腾讯会议</td>
+        </tr>
+        <tr>
+          <td class="dim">导出与留存</td>
+          <td>导出格式少，以飞书文档为主</td>
+          <td>以本地上传与实时录音为主，外部链接解析有限</td>
+          <td>支持 PDF、Word；云端仅保留 3 个月</td>
+        </tr>
+        <tr>
+          <td class="dim">核心优势</td>
+          <td>协同顺畅 + 说话人姓名可信</td>
+          <td>中文与方言最准 + 术语库</td>
+          <td>AI 总结实用 + 门槛与价格最低</td>
+        </tr>
+        <tr>
+          <td class="dim">核心限制</td>
+          <td>生态封闭，AI 深度不足，无自定义热词</td>
+          <td>贵、智能化弱、多人场景下降</td>
+          <td>专名易错、说话人易混、记录留不住</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-bottom:14px;">五条关键竞争洞察</h3>
+
+  <div class="insight">
+    <h3>洞察一：用户的选择往往在「用什么办公软件」这一步就已经决定，纪要功能只是结果。</h3>
+    <div class="ins-row"><div class="ins-key">观察</div><div class="ins-val">飞书妙记需要飞书账号（通常为企业账号）、外部文件必须 PC 网页上传；通义听悟网页、App、小程序都能直接用。研究结论明确指出，飞书的高门槛把大部分个人用户推向了通义。</div></div>
+    <div class="ins-row"><div class="ins-key">为什么重要</div><div class="ins-val">这意味着功能对比表在真实选择中作用有限。一个团队不会为了纪要更好用而更换整套办公软件，但一个没被生态覆盖的人一定会去找独立工具。</div></div>
+    <div class="ins-row imp"><div class="ins-key">产品启示</div><div class="ins-val">新产品不要要求用户先迁移办公环境。优先服务会议平台混用的团队，让「上传一段录音就能用」成为默认路径，把生态依赖降到最低。</div></div>
+  </div>
+
+  <div class="insight">
+    <h3>洞察二：三家都做完了「转写」，但没有一家做完「会后整理」。</h3>
+    <div class="ins-row"><div class="ins-key">观察</div><div class="ins-val">飞书妙记的 AI 纪要缺行动项和负责人，需要大量人工补充；讯飞听见基础版完全手动整理；通义听悟能生成待办，但说话人区分偶尔出错，影响「谁负责」的可靠性。</div></div>
+    <div class="ins-row"><div class="ins-key">为什么重要</div><div class="ins-val">这是每次会议都要重复承担的成本，而不是一次性的学习成本。用户真正想要的不是更长的摘要，而是开完会就能把任务发出去。</div></div>
+    <div class="ins-row imp"><div class="ins-key">产品启示</div><div class="ins-val">把产品目标定为「可核对的任务草稿」而不是「更漂亮的摘要」。每条待办都能跳回原话，会中未明确的负责人和时间留空标注，让用户敢直接采用。</div></div>
+  </div>
+
+  <div class="insight">
+    <h3>洞察三：目前用户必须在「术语准确」和「AI 好用」之间二选一。</h3>
+    <div class="ins-row"><div class="ins-key">观察</div><div class="ins-val">自定义术语库只有讯飞听见提供，但它价格偏高、基础版没有 AI 总结；飞书妙记不支持自定义热词；通义听悟在品牌名和英文专有名词上容易出现音近字错误。</div></div>
+    <div class="ins-row"><div class="ins-key">为什么重要</div><div class="ins-val">对术语密集的团队来说，这不是小瑕疵：同一个名字在一场会里被写错多次，改完这份文档下次会议还会再错，人工成本反复发生。</div></div>
+    <div class="ins-row imp"><div class="ins-key">产品启示</div><div class="ins-val">把术语表做成团队共用、跨会议持续生效，并且转写和 AI 总结共用同一份词表。差异点是「改一次就长期生效」，而不是「支持上传词表」这个功能本身。</div></div>
+  </div>
+
+  <div class="insight">
+    <h3>洞察四：说话人是否可信，决定了纪要能不能被直接执行。</h3>
+    <div class="ins-row"><div class="ins-key">观察</div><div class="ins-val">飞书妙记的声纹绑定姓名只在飞书会议内有效；讯飞听见超过 4 人准确率下降；通义听悟只能编号标注且偶尔混淆不同人的话。</div></div>
+    <div class="ins-row"><div class="ins-key">为什么重要</div><div class="ins-val">待办清单里的「负责人」直接依赖说话人标注。一旦标错，用户就要重读全文核对，自动化的价值立刻被抵消——这也是「有 AI 待办」和「敢用 AI 待办」之间的差距。</div></div>
+    <div class="ins-row imp"><div class="ins-key">产品启示</div><div class="ins-val">与其追求自动填对，不如把不确定性显式暴露：负责人给出推测依据并支持一键核对原话，没说的就留空。可信度设计比模型精度更能决定采用率。</div></div>
+  </div>
+
+  <div class="insight">
+    <h3>洞察五：个人市场的价格预期已经被压到极低，靠便宜切入没有空间。</h3>
+    <div class="ins-row"><div class="ins-key">观察</div><div class="ins-val">研究记录通义听悟试用后转写 0.6 元/小时、大模型 0.064 元/小时，而讯飞听见机器快转为 0.33 元/分钟；飞书妙记则以企业套件形式打包销售。</div></div>
+    <div class="ins-row"><div class="ins-key">为什么重要</div><div class="ins-val">用户已经把「转写」视为近乎免费的能力。新产品如果按分钟或小时卖转写，几乎不可能形成价格优势，也难以支撑成本。</div></div>
+    <div class="ins-row imp"><div class="ins-key">产品启示</div><div class="ins-val">收费理由应建立在转写之后的价值上：团队共用术语表、可执行待办、长期保存与检索。但这些是否值得付费尚未验证，需先做付费意愿测试再定包装方式。</div></div>
+  </div>
+</section>
+
+<!-- 6 产品机会 -->
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2>产品机会</h2></div>
+  <p class="sec-desc">以下三个机会均来自本次竞品研究中反复出现的功能缺口与评测反馈。需要说明：竞品没有某项功能，不代表用户一定需要；所有解决方案均为尚未验证的产品假设。</p>
+
+  <!-- OPP-001 -->
+  <div class="card">
+    <div class="opp-head">
+      <h3>OPP-001 让会议纪要直接生成带负责人和原文出处的待办清单</h3>
+      <div class="opp-badges"><span class="pill p0">P0</span><span class="pill conf-high">置信度：高</span></div>
+    </div>
+
+    <div class="opp-grid">
+      <div class="opp-field"><div class="k">目标用户</div><div class="v">需要会后分派任务的中小团队负责人、项目/产品经理、跨部门例会组织者，尤其是没有全员使用飞书、会议平台混用的团队。</div></div>
+      <div class="opp-field"><div class="k">核心痛点</div><div class="v">会开完拿到的是逐字稿或一份笼统摘要，还要自己重读一遍，把「谁负责、做什么、什么时候交」一条条摘出来，再手动复制到文档或任务工具。这一步每次会议都要重复。</div></div>
+      <div class="opp-field"><div class="k">竞品缺口</div><div class="v">通义听悟有结构化待办，但说话人区分偶尔出错，影响责任人可靠性；飞书妙记说话人准但 AI 纪要深度不足；讯飞听见转写准但基础版没有总结。「可执行、责任人可信、能回查原话」的组合没有一家被证明具备。</div></div>
+      <div class="opp-field"><div class="k">差异化价值</div><div class="v">与飞书比，不要求全员在飞书内开会；与讯飞比，不必手动从逐字稿提炼；与通义比，差别不在「有没有待办」，而在每条都能追回原话、未确认信息明确留空，用户敢直接把清单发出去。</div></div>
+    </div>
+
+    <div class="opp-full">
+      <div class="k">产品机会（拟设计的方案）</div>
+      <div class="v">在转写稿基础上生成结构化待办草稿，每条包含任务描述、推测的负责人（关联发言人标签）、会中提到的时间要求，以及一键跳转到对应录音片段和逐字稿位置的入口。会中未明确的字段留空并标注「会中未提及」，不由模型猜测填充。用户在纪要页直接确认、修改、补全，确认后导出为可粘贴到任务工具或文档的格式。第一版只做「生成—核对—导出」，不做双向同步。</div>
+    </div>
+
+    <div class="opp-full">
+      <div class="k">判断依据</div>
+      <ul class="evi">
+        <li>第三方对比文章指出，飞书妙记生成的 AI 纪要往往过于简略，缺少行动项和负责人，需要大量人工补充。</li>
+        <li>同一篇文章指出，讯飞听见基础版本缺乏 AI 自动总结纪要功能，需要手动整理。</li>
+        <li>横评显示通义听悟支持按话题聚类生成待办、关键词与问答式小结，是三款中结构化总结最突出的；但另有评测指出其说话人区分偶尔出错——说明「有待办」不等于「责任人可信」。</li>
+        <li>社区实测提到飞书妙记输出逐字稿与时间戳、支持高亮评论，但不会自动结构化整理，需手动提炼要点。</li>
+      </ul>
+    </div>
+
+    <div class="opp-full" style="margin-bottom:0;">
+      <div class="k">验证方式</div>
+      <ul class="evi">
+        <li>访谈经常主持例会并负责分派任务的用户，请他们展示最近一次真实会议的纪要与后续任务列表，看清从纪要到任务之间做了哪些手工动作、耗时集中在哪一步。</li>
+        <li>用公开或用户自愿提供的真实录音做原型对照：同一份录音分别给出「纯摘要」和「带负责人、时间、原文跳转的待办草稿」，观察是否愿意直接采用后者、最先修改哪些字段。</li>
+        <li>重点测试信任边界：当负责人或截止时间会中并未说出时，对比「留空并标注未提及」与「模型推测填充」两种处理的反应。</li>
+        <li>做一版最小流程（生成待办—人工确认—导出），交给少量团队在真实周会中连续使用，记录他们是否仍绕过产品自己整理及原因。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- OPP-002 -->
+  <div class="card">
+    <div class="opp-head">
+      <h3>OPP-002 让团队维护自己的术语和人名表，减少反复手工改错</h3>
+      <div class="opp-badges"><span class="pill p0">P0</span><span class="pill conf-high">置信度：高</span></div>
+    </div>
+
+    <div class="opp-grid">
+      <div class="opp-field"><div class="k">目标用户</div><div class="v">会议中频繁出现产品名、品牌名、英文缩写、客户名和内部项目代号的团队，以及法律、医疗、学术等术语密集、对文字准确性敏感的用户。</div></div>
+      <div class="opp-field"><div class="k">核心痛点</div><div class="v">同一个专有名词在一场会里可能被写错多次，用户每次都要重复查找替换；而且改完的只是这一份文档，下次会议还会再错一遍。</div></div>
+      <div class="opp-field"><div class="k">竞品缺口</div><div class="v">只有讯飞听见提供自定义术语库，但它价格偏高、基础版缺 AI 总结、超过 4 人会议准确率下降。想要术语准就得接受高单价和弱智能化；想要好用的总结或协同就得容忍专名错误。</div></div>
+      <div class="opp-field"><div class="k">差异化价值</div><div class="v">相比飞书不支持热词、通义需人工修正音近字，差别在于错误只需修一次而不是每次会议修一遍；相比讯飞的术语库，差别在于词表同时作用于转写和 AI 总结（摘要里也不会写错名字），且不必放弃智能总结。</div></div>
+    </div>
+
+    <div class="opp-full">
+      <div class="k">产品机会（拟设计的方案）</div>
+      <div class="v">提供团队共享的术语表（产品名、品牌名、人名、缩写、行业术语），转写与 AI 总结两个环节都按这份表统一用词。识别不确定的词做高亮提示，用户改一次即可选择「加入术语表，以后自动纠正」，并支持对历史会议记录批量应用同一处修正。术语表由团队成员共同维护，新会议默认继承。第一版聚焦「一次修正、长期生效」，不追求覆盖所有方言和口音。</div>
+    </div>
+
+    <div class="opp-full">
+      <div class="k">判断依据</div>
+      <ul class="evi">
+        <li>社区横评指出，通义听悟在品牌名和英文专有名词识别上容易出现「音近字」错误，需要人工修正。</li>
+        <li>横向比较显示飞书妙记不支持自定义热词，生僻术语易错，中英混说识别也易出错。</li>
+        <li>横评指出讯飞听见支持自定义术语库以保障垂直行业转写品质，是三款中唯一提供该能力的产品，同时价格偏高、基础版缺 AI 总结。</li>
+        <li>跨竞品洞察明确写到：自定义术语库仅讯飞听见提供，属于当前类别中尚未普及的能力。</li>
+      </ul>
+    </div>
+
+    <div class="opp-full" style="margin-bottom:0;">
+      <div class="k">验证方式</div>
+      <ul class="evi">
+        <li>访谈专有名词密集的用户（产品团队、法律/医疗从业者、跨境业务人员），了解他们目前如何发现和修正专名错误、一场会大概要改哪些词、是否已在用某种词表或替换脚本。</li>
+        <li>用用户自己的真实录音做对照测试：不挂术语表与挂上用户词表两种输出，请用户指出剩余错误，判断是否达到「敢直接用」的程度。</li>
+        <li>测试维护意愿：观察用户是否愿意会后花时间补充术语表，以及「改一次就自动入库」是否比单独设置页更容易被使用。</li>
+        <li>让一个团队连续几次会议共用同一份词表，观察错误是否真的不再重复出现，以及是否出现把正常词误纠的情况。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- OPP-003 -->
+  <div class="card">
+    <div class="opp-head">
+      <h3>OPP-003 把不同会议平台的记录集中长期保存，并能搜到过去的结论</h3>
+      <div class="opp-badges"><span class="pill p1">P1</span><span class="pill conf-mid">置信度：中</span></div>
+    </div>
+
+    <div class="note" style="margin-bottom:16px;">
+      证据强度提示：这一机会主要来自功能差异的推断。研究中并没有直接的用户抱怨或访谈证据表明用户为此困扰，需求强度与使用频率都待验证，因此优先级低于前两项。
+    </div>
+
+    <div class="opp-grid">
+      <div class="opp-field"><div class="k">目标用户</div><div class="v">同时使用飞书、腾讯会议、钉钉、Zoom 等多个平台的中小团队，以及需要回溯历史讨论（需求评审、客户沟通）的项目负责人。</div></div>
+      <div class="opp-field"><div class="k">核心痛点</div><div class="v">会议分散在不同平台，记录也分散在不同工具里。想确认「这个决定上次是怎么定的」时，往往找不到对应记录，或者记录已经过期。</div></div>
+      <div class="opp-field"><div class="k">竞品缺口</div><div class="v">飞书妙记只在飞书会议内原生集成、导出格式少；讯飞听见主要依赖本地上传与实时录音，缺应用层集成；通义听悟跨平台最广但云端仅保留 3 个月。「跨平台归集 + 长期可检索」这一组合没有一家被证明同时具备。</div></div>
+      <div class="opp-field"><div class="k">差异化价值</div><div class="v">与飞书比，不要求所有会议都发生在飞书内；与通义比，重点不是转写和总结更便宜，而是记录不会在几个月后消失，并且能按项目找回历史结论。</div></div>
+    </div>
+
+    <div class="opp-full">
+      <div class="k">产品机会（拟设计的方案）</div>
+      <div class="v">先做窄口径验证：允许用户把不同来源的会议记录（上传录音、导入其他工具的转写稿）集中到同一个项目空间长期保存，并提供按项目、时间、参会人和关键词的搜索，结果直接定位到原话片段。第一版不追求自动接入所有会议平台，优先支持手动上传与已有导出文件导入，避免在第三方接口稳定性上过早投入。</div>
+    </div>
+
+    <div class="opp-full">
+      <div class="k">判断依据</div>
+      <ul class="evi">
+        <li>社区梳理指出，飞书妙记在飞书会议场景下原生集成，但在钉钉、腾讯会议、Zoom 等平台中不支持集成。</li>
+        <li>横向比较的劣势维度提到通义听悟云端存储仅保留 3 个月，不适合需要长期存档的场景。</li>
+        <li>扩展能力维度显示讯飞听见主要依赖本地上传和实时录音，飞书妙记导出格式少、外部兼容性一般，说明记录跨工具流转本身存在摩擦。</li>
+        <li>「用户需要跨会议检索历史结论」缺少直接用户反馈支撑，属于基于功能缺口的推断，需通过访谈确认。</li>
+      </ul>
+    </div>
+
+    <div class="opp-full" style="margin-bottom:0;">
+      <div class="k">验证方式</div>
+      <ul class="evi">
+        <li>访谈使用多个会议平台的团队，请他们回忆最近一次「想查过去某次会议怎么定的」的经历：当时怎么找、花了多久、最后是否找到。</li>
+        <li>确认保存期限是否真的构成困扰：用户是否已自行下载归档、公司是否有留存要求，还是根本不会回看旧会议。</li>
+        <li>让用户导入自己已有的一批会议记录，用按关键词定位原话的搜索原型，观察能否完成真实回溯任务。</li>
+        <li>需求确认后再评估自动接入第三方会议平台的必要性与合规成本，不在验证前投入接口开发。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 产品策略 -->
+<section>
+  <div class="sec-head"><span class="sec-num">07</span><h2>产品策略建议</h2></div>
+  <p class="sec-desc">核心取舍：把资源放在「转写之后」，而不是继续拼通用中文转写准确率。</p>
+
+  <div class="card">
+    <div class="block-label">建议的产品定位</div>
+    <h3>面向会议平台混用的中小团队，把会议录音变成可核对、可执行的任务草稿。</h3>
+    <p>核心场景是团队例会、需求评审、跨部门沟通结束后的十分钟：用户打开纪要，确认几条待办的负责人和时间，导出后直接分派。核心价值不是「转得更准」或「摘要更长」，而是「会后不用再重读一遍录音」。</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <h4>推荐优先用户：没有全员使用飞书的中小团队负责人与项目经理</h4>
+      <p>原因有三点：第一，飞书妙记的优势建立在飞书生态内部，在这类团队中发挥不出来；第二，通义听悟正是靠不绑定办公软件获得了这部分用户，说明这是一个可进入的位置；第三，这类用户承担会后分派任务的责任，对「整理成本」的感知最直接，验证反馈也最快。</p>
+    </div>
+    <div class="card tight">
+      <h4>产品原则：AI 输出是「可核对的草稿」，不是最终结论</h4>
+      <p>每条待办、每个专有名词都能追回原话；会中未明确的信息明确留空并标注。这既回应了研究中对说话人区分和专名识别出错的观察，也是与「摘要更花哨」不同的取舍。用户敢用，比看起来聪明更重要。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="block-label">MVP 核心能力与优先级</div>
+    <div class="mvp-item">
+      <span class="pill p0">P0</span>
+      <div class="mvp-body">
+        <strong>带负责人与原文出处的待办草稿（生成—核对—导出）</strong>
+        <span>对应 OPP-001。任务描述、推测负责人、会中提到的时间要求，一键跳回录音与逐字稿；未提及字段留空标注；确认后导出为可粘贴格式。第一版不做双向同步。</span>
+      </div>
+    </div>
+    <div class="mvp-item">
+      <span class="pill p0">P0</span>
+      <div class="mvp-body">
+        <strong>团队共享术语表，转写与 AI 总结共用同一份词表</strong>
+        <span>对应 OPP-002。改一次即可入库、以后自动纠正，支持对历史记录批量应用；新会议默认继承团队词表。先解决「一次修正、长期生效」，不追求覆盖所有方言口音。</span>
+      </div>
+    </div>
+    <div class="mvp-item">
+      <span class="pill p1">P1</span>
+      <div class="mvp-body">
+        <strong>跨来源会议记录归集与按项目检索（验证需求后再做）</strong>
+        <span>对应 OPP-003。先支持手动上传与已有转写稿导入，提供按项目、时间、参会人、关键词搜索并定位原话。需先确认用户是否真的会回看历史会议。</span>
+      </div>
+    </div>
+    <div class="mvp-item">
+      <span class="pill p2">P2</span>
+      <div class="mvp-body">
+        <strong>与任务工具双向同步、自动接入第三方会议平台</strong>
+        <span>长期方向。研究中未核实钉钉、腾讯会议、Zoom 的接口权限、合规限制与稳定性，在核心流程被验证采用之前不投入。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tight">
+      <h4>差异化策略：不做什么，做什么</h4>
+      <ul>
+        <li><strong>不拼通用中文与方言转写准确率。</strong>讯飞听见已在该维度占据明显优势，正面追赶成本高、周期长。</li>
+        <li><strong>不做办公套件式的生态协同。</strong>飞书妙记的协同优势来自整套办公产品，单独复制没有意义。</li>
+        <li><strong>不打按量单价的价格战。</strong>通义听悟的转写与大模型计费门槛极低，价格上没有优势空间。</li>
+        <li><strong>要建立的差异是「可信」：</strong>责任人可核对、专名一次修正长期生效、未确认信息显式留空。</li>
+      </ul>
+    </div>
+    <div class="card tight avoid">
+      <h4>暂不建议投入的方向</h4>
+      <ul>
+        <li><strong>自建方言与口音识别模型。</strong>研究未显示这是三家共有的缺口，且讯飞已具备优势，投入产出不成立。</li>
+        <li><strong>一次性打通所有会议平台的自动接入。</strong>接口权限与合规限制本次未核实，应先用手动上传验证需求。</li>
+        <li><strong>私有化部署与大规模并发能力建设。</strong>研究明确标注这两类证据缺乏，且会显著抬高实现成本，应在出现明确企业客户要求后再评估。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    商业化提示：如果要收费，收费理由应落在团队共用术语表、可执行待办和长期保存上，而不是转写时长。但这些能力是否值得付费尚未验证；同时本次定价数据多来自横评文章，需以最新官方页面复核后再做商业决策。
+  </div>
+</section>
+
+<!-- 8 待验证问题 -->
+<section>
+  <div class="sec-head"><span class="sec-num">08</span><h2>待验证问题</h2></div>
+  <p class="sec-desc">只列出真正影响产品决策的未知项，而不是所有资料缺口。</p>
+
+  <div class="q-item">
+    <strong>多人混合场景下，「负责人」是否足够可靠？</strong>
+    <span>待办中的负责人依赖说话人标注。研究指出讯飞听见超过 4 人准确率下降、通义听悟说话人区分偶尔出错、飞书声纹识别仅限飞书会议内。这直接决定 OPP-001 能否被用户采用，目前未验证。</span>
+  </div>
+  <div class="q-item">
+    <strong>用户是否愿意花时间维护术语表？</strong>
+    <span>用户可能希望「自动就准」，而不愿录入和更新词表。若维护成本高于手工改错成本，OPP-002 的价值假设就不成立。</span>
+  </div>
+  <div class="q-item">
+    <strong>用户真的会回看历史会议吗？频率有多高？</strong>
+    <span>OPP-003 缺少一手用户证据。如果回看是低频行为，长期保存与检索就可能做成一个投入不小但很少被使用的功能。</span>
+  </div>
+  <div class="q-item">
+    <strong>团队级功能能否支撑收费？</strong>
+    <span>通义听悟的免费额度和极低单价已在个人与轻量团队市场形成价格预期。共用术语表、长期保存、可执行待办是否值得付费，需要单独验证。</span>
+  </div>
+  <div class="q-item">
+    <strong>企业客户的数据安全与留存要求是什么？</strong>
+    <span>研究明确标注私有化部署参数与大规模并发稳定性证据缺乏。长期保存会议记录会直接触发这类要求，可能显著抬高实现成本。</span>
+  </div>
+  <div class="q-item">
+    <strong>自动接入第三方会议平台是否可行？</strong>
+    <span>钉钉、腾讯会议、Zoom 的接口权限、合规限制和稳定性未在本次研究中核实，是 OPP-003 后续扩展的主要不确定项。</span>
+  </div>
+  <div class="q-item">
+    <strong>研究中的功能与价格是否仍然有效？</strong>
+    <span>本次全部结论基于第三方评测与横向比较，没有一手访谈或实测；部分来源为标注 2026 年的横评文章，功能与定价可能已变化，需在验证阶段复核。</span>
+  </div>
+</section>
+
+<!-- 9 参考资料 -->
+<section>
+  <div class="sec-head"><span class="sec-num">09</span><h2>参考资料</h2></div>
+  <p class="sec-desc">本次研究实际使用的 14 个独立来源，共 56 条证据。点击标题可在新标签页打开原始网页。</p>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://huanghaiwan.com/ai/ai-meeting-notes-guide-2026" target="_blank" rel="noopener noreferrer">2026年AI会议纪要工具横评：讯飞听见/通义听悟/飞书妙记/Fireflies/Otter谁最好用？ | 海洋指南</a>
+      <span class="ref-url">https://huanghaiwan.com/ai/ai-meeting-notes-guide-2026</span>
+    </div>
+    <span class="src-type">媒体横评</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://zhuanlan.zhihu.com/p/2066236581258826583" target="_blank" rel="noopener noreferrer">会议纪要工具：飞书妙记、通义听悟、讯飞听见、熙瑾会悟怎么选？</a>
+      <span class="ref-url">https://zhuanlan.zhihu.com/p/2066236581258826583</span>
+    </div>
+    <span class="src-type">社区讨论</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://www.kas2.com/1303.html" target="_blank" rel="noopener noreferrer">3款AI录音转写工具横评：飞书妙记、通义听悟、讯飞听见 - 卡锁</a>
+      <span class="ref-url">https://www.kas2.com/1303.html</span>
+    </div>
+    <span class="src-type">媒体横评</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://zhuanlan.zhihu.com/p/2065019869578507682" target="_blank" rel="noopener noreferrer">语音转文字工具横评！讯飞听见、通义听悟、飞书妙记、Ai好记实测对比</a>
+      <span class="ref-url">https://zhuanlan.zhihu.com/p/2065019869578507682</span>
+    </div>
+    <span class="src-type">社区实测</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://www.sohu.com/a/989501598_122606468" target="_blank" rel="noopener noreferrer">4款能区分发言人的多人会议纪要工具深度对比</a>
+      <span class="ref-url">https://www.sohu.com/a/989501598_122606468</span>
+    </div>
+    <span class="src-type">媒体对比</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://www.csdn.net/article/2026-10-14/167915685" target="_blank" rel="noopener noreferrer">会议音视频转写+AI纪要工具横评：百度网盘、飞书妙记、通义听悟、讯飞听见该怎么选？ - CSDN</a>
+      <span class="ref-url">https://www.csdn.net/article/2026-10-14/167915685</span>
+    </div>
+    <span class="src-type">媒体横评</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://www.chooseai.net/news/7091" target="_blank" rel="noopener noreferrer">会议纪要AI工具哪个好用？先分清两种形态和区别 - ChooseAI工具导航</a>
+      <span class="ref-url">https://www.chooseai.net/news/7091</span>
+    </div>
+    <span class="src-type">工具站点</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://meetmind.work/blog/meeting-notes-tools-comparison-2026" target="_blank" rel="noopener noreferrer">会议纪要软件怎么选？四款主流工具对比（2026） - 语见AI 博客</a>
+      <span class="ref-url">https://meetmind.work/blog/meeting-notes-tools-comparison-2026</span>
+    </div>
+    <span class="src-type">厂商博客</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://bbs.csdn.net/weixin_31458015/article/details/100281697" target="_blank" rel="noopener noreferrer">播客转文字工具横评：飞书妙记、通义听悟、讯飞听见、剪映实战对比</a>
+      <span class="ref-url">https://bbs.csdn.net/weixin_31458015/article/details/100281697</span>
+    </div>
+    <span class="src-type">社区实测</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://bbs.kanxue.com/thread-292222.htm" target="_blank" rel="noopener noreferrer">[分享]2026年AI会议纪要工具梳理 - AI 工具与工作流 · 看雪安全社区</a>
+      <span class="ref-url">https://bbs.kanxue.com/thread-292222.htm</span>
+    </div>
+    <span class="src-type">社区梳理</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://damodev.csdn.net/6aa3cfc6caa31c02abbf0242.html" target="_blank" rel="noopener noreferrer">语音转文字工具横评！讯飞听见、通义听悟、飞书妙记、Ai好记实测对比 - DAMO开发者矩阵</a>
+      <span class="ref-url">https://damodev.csdn.net/6aa3cfc6caa31c02abbf0242.html</span>
+    </div>
+    <span class="src-type">社区转载</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://www.sohu.com/a/986978835_122606468" target="_blank" rel="noopener noreferrer">讯飞听见替代方案有哪些？3款主流产品深度对比+购买建议</a>
+      <span class="ref-url">https://www.sohu.com/a/986978835_122606468</span>
+    </div>
+    <span class="src-type">媒体对比</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://news.qq.com/rain/a/20230811A00U5100" target="_blank" rel="noopener noreferrer">你的工作学习AI助手：通义听悟，如何通过AI能力颠覆飞书妙记？（6000字） - 腾讯新闻</a>
+      <span class="ref-url">https://news.qq.com/rain/a/20230811A00U5100</span>
+    </div>
+    <span class="src-type">媒体评测</span>
+  </div>
+
+  <div class="ref">
+    <div class="ref-main">
+      <a href="https://www.chooseai.net/tools/compare/50-64" target="_blank" rel="noopener noreferrer">飞书妙记 和 讯飞听见 哪个好？AI工具对比 - ChooseAI工具导航</a>
+      <span class="ref-url">https://www.chooseai.net/tools/compare/50-64</span>
+    </div>
+    <span class="src-type">工具站点</span>
+  </div>
+</section>
+
+<footer>
+  本报告中的功能、价格与体验描述均来自上表所列第三方来源，不代表官方口径或独立实测结果。文中「分析判断」为基于多条研究结果的推导，「产品机会」中的解决方案为尚未验证的产品假设。定价与功能可能随版本变化，决策前请以官方最新信息复核。
+</footer>
+
+</div>
+</body>
+</html>

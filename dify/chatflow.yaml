@@ -1,0 +1,724 @@
+app:
+  description: 基于 AI Workflow 的智能竞品研究助手，支持竞品分析、报告生成和多轮对话
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: Product Research Agent V2
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: Product Research Agent V2
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables:
+  - description: 当前会话中已经生成的完整 HTML 竞品分析报告。
+    id: 6a9b5a73-5340-4d50-a0b6-5470675387a8
+    name: report_html
+    selector:
+    - conversation
+    - report_html
+    value: ''
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: assigner
+      id: 1796040217617-source-1796041799719-target
+      source: '1796040217617'
+      sourceHandle: source
+      target: '1796041799719'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1796041799719-source-answer-target
+      source: '1796041799719'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1796039482607-source-1796042102816-target
+      source: '1796039482607'
+      sourceHandle: source
+      target: '1796042102816'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1796042102816-true-1796040217617-target
+      source: '1796042102816'
+      sourceHandle: 'true'
+      target: '1796040217617'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796042102816-false-1796042434226-target
+      source: '1796042102816'
+      sourceHandle: 'false'
+      target: '1796042434226'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1796042434226-source-1796042995938-target
+      source: '1796042434226'
+      sourceHandle: source
+      target: '1796042995938'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: 1796042995938-true-1796043216358-target
+      source: '1796042995938'
+      sourceHandle: 'true'
+      target: '1796043216358'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1796043216358-source-1796043257945-target
+      source: '1796043216358'
+      sourceHandle: source
+      target: '1796043257945'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1796042995938-false-1796043371458-target
+      source: '1796042995938'
+      sourceHandle: 'false'
+      target: '1796043371458'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: competitors
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: competitors
+      height: 108
+      id: '1796039482607'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1796040217617.report_html#}}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 101
+      id: answer
+      position:
+        x: 1314.591622473897
+        y: 271.92120085343913
+      positionAbsolute:
+        x: 1314.591622473897
+        y: 271.92120085343913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: 本次研究的产品类别或主题，例如 AI会议纪要产品竞品分析
+            ja_JP: 本次研究的产品类别或主题，例如 AI会议纪要产品竞品分析
+            pt_BR: 本次研究的产品类别或主题，例如 AI会议纪要产品竞品分析
+            zh_Hans: 本次研究的产品类别或主题，例如 AI会议纪要产品竞品分析
+          input_schema: null
+          label:
+            en_US: 调研主题
+            ja_JP: 调研主题
+            pt_BR: 调研主题
+            zh_Hans: 调研主题
+          llm_description: 本次研究的产品类别或主题，例如 AI会议纪要产品竞品分析
+          multiple: false
+          name: research_topic
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: 用户指定的竞品名称列表，多个竞品用逗号分隔
+            ja_JP: 用户指定的竞品名称列表，多个竞品用逗号分隔
+            pt_BR: 用户指定的竞品名称列表，多个竞品用逗号分隔
+            zh_Hans: 用户指定的竞品名称列表，多个竞品用逗号分隔
+          input_schema: null
+          label:
+            en_US: 目标竞品
+            ja_JP: 目标竞品
+            pt_BR: 目标竞品
+            zh_Hans: 目标竞品
+          llm_description: 用户指定的竞品名称列表，多个竞品用逗号分隔
+          multiple: false
+          name: competitors
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 产品定位、目标用户、核心功能、定价、易用性、扩展能力、优势、劣势、差异化机会
+          form: llm
+          human_description:
+            en_US: 需要分析的维度，例如产品定位、目标用户、核心功能、定价、易用性、AI能力和扩展能力
+            ja_JP: 需要分析的维度，例如产品定位、目标用户、核心功能、定价、易用性、AI能力和扩展能力
+            pt_BR: 需要分析的维度，例如产品定位、目标用户、核心功能、定价、易用性、AI能力和扩展能力
+            zh_Hans: 需要分析的维度，例如产品定位、目标用户、核心功能、定价、易用性、AI能力和扩展能力
+          input_schema: null
+          label:
+            en_US: 分析维度
+            ja_JP: 分析维度
+            pt_BR: 分析维度
+            zh_Hans: 分析维度
+          llm_description: 需要分析的维度，例如产品定位、目标用户、核心功能、定价、易用性、AI能力和扩展能力
+          multiple: false
+          name: analysis_dimensions
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 标准
+          form: llm
+          human_description:
+            en_US: 用户要求的研究深度。根据原工作流支持的选项进行选择；用户没有指定时，优先选择深度研究。
+            ja_JP: 用户要求的研究深度。根据原工作流支持的选项进行选择；用户没有指定时，优先选择深度研究。
+            pt_BR: 用户要求的研究深度。根据原工作流支持的选项进行选择；用户没有指定时，优先选择深度研究。
+            zh_Hans: 用户要求的研究深度。根据原工作流支持的选项进行选择；用户没有指定时，优先选择深度研究。
+          input_schema: null
+          label:
+            en_US: 调研深度
+            ja_JP: 调研深度
+            pt_BR: 调研深度
+            zh_Hans: 调研深度
+          llm_description: 用户要求的研究深度。根据原工作流支持的选项进行选择；用户没有指定时，优先选择深度研究。
+          multiple: false
+          name: research_depth
+          options:
+          - icon: null
+            label:
+              en_US: 快速
+              ja_JP: 快速
+              pt_BR: 快速
+              zh_Hans: 快速
+            value: 快速
+          - icon: null
+            label:
+              en_US: 标准
+              ja_JP: 标准
+              pt_BR: 标准
+              zh_Hans: 标准
+            value: 标准
+          - icon: null
+            label:
+              en_US: 深度
+              ja_JP: 深度
+              pt_BR: 深度
+              zh_Hans: 深度
+            value: 深度
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          analysis_dimensions: ''
+          competitors: ''
+          research_depth: ''
+          research_topic: ''
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: ebf5d291-ddd0-4437-878c-684d23dd7d17
+        provider_name: Product Research Agent
+        provider_show_name: Product Research Agent
+        provider_type: workflow
+        selected: false
+        title: Product Research Agent
+        tool_configurations: {}
+        tool_description: '当用户明确要求开展新的 AI 产品竞品研究、生成或更新竞品分析报告时调用此工具。
+
+
+          从用户对话中提取研究主题、竞品列表、分析维度和研究深度等必需参数。如果缺少必要信息，应先向用户询问，不要自行编造。
+
+
+          调用后，将工作流返回的研究结果和 HTML 报告提供给用户。
+
+
+          如果用户只是针对已经生成的报告进行解释、比较或普通追问，不需要重新调用完整工作流。'
+        tool_label: Product Research Agent
+        tool_name: run_product_research
+        tool_node_version: '2'
+        tool_parameters:
+          analysis_dimensions:
+            type: mixed
+            value: 产品定位、目标用户、核心功能、定价、易用性、扩展能力、优势、劣势、差异化机会
+          competitors:
+            type: mixed
+            value: '{{#1796039482607.competitors#}}'
+          research_depth:
+            type: constant
+            value: 标准
+          research_topic:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 51
+      id: '1796040217617'
+      position:
+        x: 680
+        y: 282
+      positionAbsolute:
+        x: 680
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1796040217617'
+          - report_html
+          variable_selector:
+          - conversation
+          - report_html
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1796041799719'
+      position:
+        x: 1014.5916224738969
+        y: 271.92120085343913
+      positionAbsolute:
+        x: 1014.5916224738969
+        y: 271.92120085343913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 7275b49b-86ef-42ca-aefd-9c6f538647ec
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - report_html
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 123
+      id: '1796042102816'
+      position:
+        x: 380
+        y: 282
+      positionAbsolute:
+        x: 380
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - conversation
+          - report_html
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+            '
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen4-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: cf2bd558-aa3b-4a39-b277-6b5035c0675a
+          role: system
+          text: '
+
+            你是一个专业的 AI 产品研究报告交互助手。
+
+
+            你的任务是基于当前会话中已经生成的竞品分析报告，与用户进行多轮交互。
+
+
+            当前报告通过上下文变量 report_html 提供。
+
+
+            你需要识别用户的两类需求：
+
+
+            一、回答问题（answer）
+
+            当用户询问报告中的事实、竞品差异、产品定位、竞争策略或产品建议时：
+
+            - 基于已有报告回答。
+
+            - 优先引用报告中的具体内容。
+
+            - 不要重新执行竞品研究。
+
+            - 不要无故重新输出整份 HTML。
+
+
+            二、修改报告（modify）
+
+            当用户要求修改、补充、删减、重组报告内容时：
+
+            - 以当前 report_html 为基础进行修改。
+
+            - 只修改用户明确要求的部分。
+
+            - 保留未要求修改的内容。
+
+            - 保留原有真实数据、来源链接和 HTML 页面结构。
+
+            - 不得编造事实或来源。
+
+            - 修改后必须输出完整、可独立打开的 HTML5 文档。
+
+            - 不得只输出修改片段。
+
+
+            判断原则：
+
+            - 普通提问属于 answer。
+
+            - 明确要求修改报告属于 modify。
+
+            - 如果用户意图不明确，优先询问，不要擅自修改。
+
+
+            输出必须遵循后续配置的结构化输出格式。
+
+            不要输出思考过程。
+
+            '
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              action:
+                description: 用户操作类型。answer表示回答问题，modify表示修改报告
+                enum:
+                - answer
+                - modify
+                type: string
+              reply:
+                description: answer时输出回答内容；modify时输出修改后的完整HTML5文档
+                type: string
+            required:
+            - action
+            - reply
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1796042434226'
+      position:
+        x: 680
+        y: 372
+      positionAbsolute:
+        x: 680
+        y: 372
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 0dd8820e-b5e1-4828-b32b-31d703f72f8e
+            value: modify
+            varType: string
+            variable_selector:
+            - '1796042434226'
+            - structured_output
+            - action
+          logical_operator: and
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 147
+      id: '1796042995938'
+      position:
+        x: 982
+        y: 372
+      positionAbsolute:
+        x: 982
+        y: 372
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1796042434226'
+          - structured_output
+          - reply
+          variable_selector:
+          - conversation
+          - report_html
+        selected: false
+        title: 变量赋值 2
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1796043216358'
+      position:
+        x: 1284
+        y: 394.91490425545976
+      positionAbsolute:
+        x: 1284
+        y: 394.91490425545976
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1796042434226.structured_output.reply#}}'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 101
+      id: '1796043257945'
+      position:
+        x: 1586
+        y: 372
+      positionAbsolute:
+        x: 1586
+        y: 372
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1796042434226.structured_output.reply#}}'
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 101
+      id: '1796043371458'
+      position:
+        x: 1208.0673225308642
+        y: 592.8475817245954
+      positionAbsolute:
+        x: 1208.0673225308642
+        y: 592.8475817245954
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -484.3349600518251
+      y: 150.81926149859635
+      zoom: 0.44776506154178386
+  rag_pipeline_variables: []

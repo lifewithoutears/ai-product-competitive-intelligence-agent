@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 产品竞品情报分析 Agent</title>
+  <style>
+    :root { color-scheme: light; --ink:#172b4d; --muted:#52647d; --line:#d9e2ee; --bg:#f4f7fb; --blue:#2458ca; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    a { color:var(--blue); }
+    button { font:inherit; }
+    .wrap { width:min(1220px, calc(100% - 36px)); margin:auto; }
+    header { background:#132747; color:#fff; padding:46px 0 38px; }
+    header h1 { font-size:clamp(27px,3vw,40px); line-height:1.25; margin:10px 0 14px; }
+    header p { max-width:850px; margin:0; color:#d9e7fb; font-size:18px; }
+    .eyebrow { color:#a9c8ff; font-weight:700; letter-spacing:.08em; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+    .meta span { border:1px solid #6f8db7; border-radius:999px; padding:5px 14px; color:#eaf2ff; }
+    .toplinks { display:flex; flex-wrap:wrap; gap:14px; margin-top:24px; }
+    .toplinks a { color:#fff; text-underline-offset:4px; }
+    main { padding:30px 0 58px; }
+    .steps { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+    .steps button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:12px; padding:11px 17px; cursor:pointer; font-weight:700; }
+    .steps button[aria-selected="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:clamp(20px,3vw,34px); box-shadow:0 8px 24px #1b386308; }
+    .panel[hidden] { display:none; }
+    h2 { font-size:27px; line-height:1.35; margin:0 0 10px; }
+    h3 { font-size:19px; margin:0 0 10px; }
+    p { margin:0 0 16px; }
+    .lead { font-size:18px; color:var(--muted); max-width:950px; }
+    .callout { border-left:5px solid var(--blue); background:#edf4ff; padding:14px 18px; border-radius:0 10px 10px 0; margin:18px 0 24px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
+    .grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    figure { margin:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#f7f9fc; }
+    figure img { display:block; max-width:100%; width:100%; height:auto; }
+    figcaption { padding:12px 15px; color:#405672; background:#fff; border-top:1px solid var(--line); font-weight:600; }
+    .portrait { width:min(100%,520px); margin:auto; }
+    .portrait img { width:100%; }
+    .report { width:100%; height:560px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .check { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:22px; }
+    .check div { background:#f2f6fc; border-radius:10px; padding:14px 16px; }
+    .small { color:var(--muted); }
+    footer { color:var(--muted); padding:0 0 32px; }
+    @media (max-width:800px) { .grid,.grid.three,.check { grid-template-columns:1fr; } .report { height:460px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">项目演示 · 真实运行记录</div>
+      <h1>AI 产品竞品情报分析 Agent</h1>
+      <p>从研究规划、证据回审和 HTML 成稿，到报告问答、定点修改与连续修改。以下交互画面来自 Dify Studio 已有的只读运行记录。</p>
+      <div class="meta"><span>Dify Cloud</span><span>Research Workflow + Chatflow</span><span>AI 会议纪要产品案例</span></div>
+      <div class="toplinks"><a href="../README.md">项目 README</a><a href="../docs/PRD.md">完整 PRD</a><a href="https://udify.app/chat/cimLpAcgDfyO6JRw" target="_blank" rel="noopener">Chatflow 在线入口</a></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="steps" aria-label="Demo 步骤">
+      <button type="button" data-step="0" aria-selected="true">01 架构</button>
+      <button type="button" data-step="1" aria-selected="false">02 报告</button>
+      <button type="button" data-step="2" aria-selected="false">03 Answer</button>
+      <button type="button" data-step="3" aria-selected="false">04 第一次修改</button>
+      <button type="button" data-step="4" aria-selected="false">05 连续修改</button>
+    </nav>
+
+    <section class="panel" data-panel="0">
+      <h2>研究与交互分成两条链路</h2>
+      <p class="lead">Research Workflow 负责检索、分析和成稿；Chatflow 把当前报告保存在会话变量 <code>report_html</code> 中，按用户意图进入 Answer 或 Modify。</p>
+      <figure><img src="../assets/architecture/agent-architecture.png" alt="Research Workflow 与 Chatflow 的项目架构图"><figcaption>项目架构图；完整节点配置见仓库中的 Dify 导出文件。</figcaption></figure>
+      <div class="check"><div><strong>研究链路：</strong>规划 → 多源检索 → 证据回审 → 竞品与机会分析 → Reflection → HTML 报告。</div><div><strong>交互链路：</strong>识别提问或修改 → 基于当前报告回复或生成新版 HTML → 写回会话变量。</div></div>
+    </section>
+
+    <section class="panel" data-panel="1" hidden>
+      <h2>先看一份可独立打开的报告</h2>
+      <p class="lead">案例主题为 AI 会议纪要产品，对比飞书妙记、讯飞听见和通义听悟。下方嵌入仓库中的 HTML 示例报告。</p>
+      <div class="callout">这份仓库示例实际有九章、十四条参考资料；Dify 历史运行记录中的另一份报告标注十六个来源。两份产物分别展示，不混用来源数量。</div>
+      <iframe class="report" src="../examples/ai-meeting-notes-report.html" title="AI 会议纪要竞品分析示例报告"></iframe>
+      <p style="margin-top:14px"><a href="../examples/ai-meeting-notes-report.html" target="_blank" rel="noopener">在新窗口打开完整报告</a></p>
+    </section>
+
+    <section class="panel" data-panel="2" hidden>
+      <h2>Answer：围绕现有报告追问</h2>
+      <p class="lead">用户要求比较飞书妙记与通义听悟的定位、目标用户、场景，并解释对新产品切入市场的启示。回答基于现有报告，没有重新检索。</p>
+      <div class="grid">
+        <figure class="portrait"><img src="screenshots/01-answer.png" alt="Dify 只读运行记录中的报告问答请求"><figcaption>用户追问：请基于已生成报告回答。</figcaption></figure>
+        <figure class="portrait"><img src="screenshots/01b-answer-result.png" alt="Dify 只读运行记录中的报告问答结果"><figcaption>Answer 分支：先说明直接竞争的判断标准，再展开分析。</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="3" hidden>
+      <h2>Modify：只改第 06 章的机会一</h2>
+      <p class="lead">第一轮要求把产品机会写成更具体的使用流程。已有运行结果新增了“上传录音 → 提取待办 → 补齐要素 → 确认 → 导出”的路径，并明确 MVP 暂不做第三方任务工具集成。</p>
+      <div class="grid">
+        <figure class="portrait"><img src="screenshots/02-first-modify-request.png" alt="Dify 第一轮定点修改请求"><figcaption>用户限定修改位置和保留内容。</figcaption></figure>
+        <figure class="portrait"><img src="screenshots/03b-first-modify-body.png" alt="Dify 第一轮修改后新增的具体操作流程"><figcaption>第一次修改结果：具体流程和边界进入报告正文。</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="4" hidden>
+      <h2>第二轮保留第一轮结果</h2>
+      <p class="lead">第二轮只要求把“直接进入团队任务工具”改为“导出可执行任务清单”。只读记录中，标题更新了，第一轮写入的具体流程与 MVP 边界仍在。</p>
+      <div class="grid three">
+        <figure class="portrait"><img src="screenshots/04-second-modify-request.png" alt="Dify 第二轮连续修改请求"><figcaption>第二轮明确基于“上一轮输出的最新报告”。</figcaption></figure>
+        <figure class="portrait"><img src="screenshots/05-second-modify-result.png" alt="Dify 第二轮修改后的机会一标题"><figcaption>标题更新为“导出可执行任务清单”。</figcaption></figure>
+        <figure class="portrait"><img src="screenshots/05b-second-modify-body.png" alt="Dify 第二轮报告保留第一轮添加的操作流程"><figcaption>第一轮添加的操作流程仍然存在。</figcaption></figure>
+      </div>
+      <div class="callout">核对方式：比较同一条 Dify 历史记录中两轮结果。第 06 章机会一标题之后至报告末尾的 80 个可访问文本片段一致；该核对只覆盖可访问文本，不等同于 HTML 字节级比对。</div>
+    </section>
+  </main>
+  <footer class="wrap">演示证据来自 Dify Studio 的只读 Test Chat (22:48:26)。评估方案、A/B 对照和 Token 成本仍是 PRD 中的后续计划。</footer>
+  <script>
+    const buttons = [...document.querySelectorAll('[data-step]')];
+    const panels = [...document.querySelectorAll('[data-panel]')];
+    function showStep(index) {
+      buttons.forEach((button, i) => button.setAttribute('aria-selected', String(i === index)));
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => showStep(i)));
+  </script>
+</body>
+</html>
